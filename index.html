@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Pautan Pantas Sistem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Halaman pautan pintas rasmi yang mengumpulkan sistem dalaman seperti Sistem Prestasi Tugas, Dashboard, e-Buletin, Pakej Bengkel dan Kehadiran dalam satu tempat. Reka bentuk formal dengan latar bercorak grid animasi lembut, kad bergradien yang beranimasi masuk dan kesan hover interaktif.">
+<style>
+  :root{
+    --bg:#f3f4f8; --card:#ffffff; --text:#161925; --muted:#667085;
+    --border:#e2e4ec; --accent:#3730a3; --accent2:#0891b2;
+    --grid-line: rgba(55,48,163,0.06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0d14; --card:#151824; --text:#e9ebf3;
+      --muted:#9aa0ae; --border:#262a3a; --accent:#8b87f0; --accent2:#2dd4e8;
+      --grid-line: rgba(139,135,240,0.08);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0d14; --card:#151824; --text:#e9ebf3;
+    --muted:#9aa0ae; --border:#262a3a; --accent:#8b87f0; --accent2:#2dd4e8;
+    --grid-line: rgba(139,135,240,0.08);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100%; color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:34px 34px;
+    background-attachment:fixed;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:-20%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 42%),
+      radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 42%);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{ transform:translate(0,0) scale(1); }
+    100%{ transform:translate(2%, -2%) scale(1.06); }
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  .wrap{max-width:760px; margin:0 auto; padding:44px 20px 60px; position:relative; z-index:1;}
+  header{text-align:center; margin-bottom:38px; animation: fadeDown .6s ease both;}
+  @keyframes fadeDown{ from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);} }
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:650;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--accent);
+    background:color-mix(in srgb, var(--accent) 10%, transparent);
+    border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding:5px 12px; border-radius:999px; margin-bottom:14px;
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--accent2); animation: pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.4; transform:scale(.7);} }
+  header h1{
+    font-size:1.9rem; margin:0 0 6px; font-weight:800; letter-spacing:-0.02em;
+    background:linear-gradient(90deg, var(--text), var(--accent) 60%, var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{color:var(--muted); margin:0; font-size:.95rem;}
+  .search-wrap{position:relative; max-width:420px; margin:22px auto 0;}
+  .search-wrap svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); opacity:.5;}
+  .search{
+    display:block; width:100%; padding:12px 16px 12px 40px; border-radius:12px;
+    border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.95rem;
+    outline:none; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .search:focus{border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);}
+  .category{margin-top:36px; animation: fadeUp .55s ease both;}
+  .category:nth-of-type(2){ animation-delay:.08s; }
+  .category:nth-of-type(3){ animation-delay:.16s; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+  .category h2{
+    display:flex; align-items:center; gap:10px;
+    font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+    margin:0 0 14px; padding-left:4px; font-weight:700;
+  }
+  .category h2::after{ content:""; flex:1; height:1px; background:var(--border); }
+  .grid{display:grid; grid-template-columns:1fr; gap:14px;}
+  a.card{
+    display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit;
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:18px; position:relative; overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    opacity:0; animation: cardIn .5s ease forwards;
+  }
+  .grid a.card:nth-child(1){ animation-delay:.05s; }
+  .grid a.card:nth-child(2){ animation-delay:.12s; }
+  .grid a.card:nth-child(3){ animation-delay:.19s; }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  a.card::before{
+    content:""; position:absolute; inset:0; opacity:0; transition:opacity .25s ease;
+    background:linear-gradient(120deg, transparent, color-mix(in srgb, var(--accent) 7%, transparent), transparent);
+  }
+  a.card:hover{
+    transform:translateY(-3px); border-color:var(--accent);
+    box-shadow:0 10px 28px rgba(55,48,163,.16);
+  }
+  a.card:hover::before{ opacity:1; }
+  .icon{
+    flex:0 0 46px; width:46px; height:46px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white;
+    transition:transform .25s ease;
+  }
+  a.card:hover .icon{ transform:scale(1.08) rotate(-4deg); }
+  .meta{flex:1; min-width:0; position:relative; z-index:1;}
+  .meta .name{font-weight:650; font-size:1rem; margin:0;}
+  .arrow{color:var(--muted); font-size:1.1rem; flex:0 0 auto; transition:transform .2s ease, color .2s ease;}
+  a.card:hover .arrow{ transform:translateX(3px); color:var(--accent); }
+  footer{text-align:center; margin-top:48px;}
+  .hidden{display:none !important;}
+  .empty{text-align:center; color:var(--muted); font-size:.9rem; padding:30px 0; display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge"><span class="dot"></span>Pautan Rasmi</span>
+    <h1>Pautan Pantas Sistem</h1>
+    <p>Semua sistem dalam satu tempat — senang nak cari, senang nak klik.</p>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input class="search" id="searchBox" placeholder="Cari sistem..." oninput="filterCards()">
+    </div>
+  </header>
+
+  <div class="category" data-cat>
+    <h2>Bahagian Operasi</h2>
+    <div class="grid">
+      <a class="card" data-name="sistem pelaksanaan prestasi tugas" href="https://sistem-prestasi-pi.aidvlp-pi.workers.dev/" target="_blank" rel="noopener">
+        <div class="icon">📋</div>
+        <div class="meta"><p class="name">Sistem Pelaksanaan Prestasi Tugas</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card" data-name="dashboard pelaksanaan prestasi tugas" href="https://dashboard-pelaksanaan-prestasi-pi.aidvlp-pi.workers.dev/" target="_blank" rel="noopener">
+        <div class="icon">📊</div>
+        <div class="meta"><p class="name">Dashboard Pelaksanaan Prestasi Tugas</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card" data-name="sistem pengurusan program penjana e-buletin" href="https://sistem-penjana-ebuletin.aidvlp-pi.workers.dev/" target="_blank" rel="noopener">
+        <div class="icon">📰</div>
+        <div class="meta"><p class="name">Sistem Pengurusan Program &amp; Penjana e-Buletin</p></div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="category" data-cat>
+    <h2>Lain-lain Sistem</h2>
+    <div class="grid">
+      <a class="card" data-name="sistem perbandingan pakej bengkel" href="https://pengiraan-pakej-bengkel.aidvlp-pi.workers.dev/" target="_blank" rel="noopener">
+        <div class="icon">📦</div>
+        <div class="meta"><p class="name">Sistem Perbandingan Pakej Bengkel</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card" data-name="sistem penjana dashboard pintar draf" href="https://sistem-create-dashboard.aidvlp-pi.workers.dev/" target="_blank" rel="noopener">
+        <div class="icon">🧩</div>
+        <div class="meta"><p class="name">Sistem Penjana Dashboard Pintar (Draf)</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card" data-name="sistem kehadiran mysiswa joc pi" href="https://kehadiran-petugas-mysiswa-joc-pi-2026.adveneno.workers.dev/" target="_blank" rel="noopener">
+        <div class="icon">🕒</div>
+        <div class="meta"><p class="name">Sistem Kehadiran mySiswa JOC PI</p></div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+  </div>
+
+  <p class="empty" id="emptyMsg">Tiada sistem sepadan dengan carian.</p>
+  <footer></footer>
+</div>
+
+<script>
+function filterCards(){
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  let totalVisible = 0;
+  document.querySelectorAll('[data-cat]').forEach(cat=>{
+    let anyVisible = false;
+    cat.querySelectorAll('a.card').forEach(card=>{
+      const match = card.dataset.name.includes(q);
+      card.classList.toggle('hidden', !match);
+      if(match) anyVisible = true;
+    });
+    cat.classList.toggle('hidden', !anyVisible);
+    if(anyVisible) totalVisible++;
+  });
+  document.getElementById('emptyMsg').style.display = totalVisible ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
